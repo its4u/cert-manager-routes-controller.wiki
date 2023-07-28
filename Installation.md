@@ -2,7 +2,7 @@
 
 ## Kill two birds with one stone
 
-1. Make sure that the chart repositpory is installed and up-to-date
+1. Make sure that the chart repository is installed and up-to-date
 ```
 helm repo add its4u-cm https://its4u.github.io/cert-manager-routes-controller
 helm repo update
