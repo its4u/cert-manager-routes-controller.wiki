@@ -26,10 +26,10 @@ annotations:
     cert-manager.io/issuer-name: letsencrypt-prod
 ```
 
-> The issue with `openshift-route` is that it won't create a `Certificate`, it will only make a `CertificateRequest` and it won't save the TLS data in a `Secret`, it will save the TLS directly in the `Route`. Hence, it will reorder certificates for each `Route` that has the same hostname, even for the routes that are in the same namespace! Therefore, you can be pretty confident that you will get rate limited right away by CAs such as `Let's Encrypt`. Furthermore, it induces unexpected behaviours since it implements some logic in its code that should be handled only by `cert-manager`. An issue has been opened: [openshift-routes doesn't work as expected and isn't suitable for a production environment #34](https://github.com/cert-manager/openshift-routes/issues/34).
+> The issue with `openshift-route` is that it won't create a `Certificate`, it will only make a `CertificateRequest` and it won't save the TLS data inside a `Secret`, it will save the TLS directly inside the `Route`. Hence, it will reorder certificates for each `Route` that has the same hostname, even for the routes that are in the same namespace! Therefore, you can be pretty confident that you will get rate limited right away by CAs such as `Let's Encrypt`. Furthermore, it induces unexpected behaviours since it implements some logic in its code that should be handled only by `cert-manager`. An issue has been opened: [openshift-routes doesn't work as expected and isn't suitable for a production environment #34](https://github.com/cert-manager/openshift-routes/issues/34).
 
 
-### This is why we created `cert-manager-routes-controller`
+### That is why we created `cert-manager-routes-controller`
 
 Our controller addresses the issues outlined above. The only thing a developer needs to do is to annotate a `Route` with the following annotation:
 ```yaml
