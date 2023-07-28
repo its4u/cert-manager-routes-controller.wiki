@@ -31,7 +31,7 @@ annotations:
 
 ### This is why we created `cert-manager-routes-controller`
 
-Our controller addresses the issues outlined above. The only thing a developer gotta do is to annotate its `Route` with the following annotation:
+Our controller addresses the issues outlined above. The only thing a developer needs to do is to annotate a `Route` with the following annotation:
 ```yaml
 annotations:
     cert-manager.io/cluster-issuer: "<cluster-issuer-name>"
